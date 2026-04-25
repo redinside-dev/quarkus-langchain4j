@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   watch:
     types: [started]
+  schedule:
+    - cron: '30 2 * * 1-5'
+  repository_dispatch:
+    types:
+      - quarkus-snapshot-update
+      - quarkus-version-bump
 
 permissions:
   contents: read
@@ -18,3 +24,5 @@ jobs:
     with:
       ecosystem_ci_repo_path: quarkiverse-langchain4j
       java_version: 21
+      quarkus_version_pom_path: pom.xml
+      quarkus_version_pom_property: quarkus.version
